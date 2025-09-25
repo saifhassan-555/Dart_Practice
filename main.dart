@@ -1,13 +1,12 @@
 import 'dart:io';
 
 void main() {
-  print("Enter the starting number:");
-  int start = int.parse(stdin.readLineSync()!);
+  stdout.write("Enter range (start end): ");
+  List<String> input = stdin.readLineSync()!.split(" ");
+  int start = int.parse(input[0]);
+  int end = int.parse(input[1]);
 
-  print("Enter the ending number:");
-  int end = int.parse(stdin.readLineSync()!);
-
-  print("\nPrime numbers between $start and $end are:");
+  List<int> primes = [];
 
   for (int num = start; num <= end; num++) {
     if (num > 1) {
@@ -21,8 +20,19 @@ void main() {
       }
 
       if (isPrime) {
-        stdout.write("$num ");
+        primes.add(num);
       }
     }
+  }
+
+  print("\nPrime numbers between $start and $end:");
+  print(primes.join(" , "));
+
+  print("Total prime numbers found : ${primes.length}");
+
+  if (primes.isNotEmpty) {
+    print("Largest prime in range : ${primes.last}");
+  } else {
+    print("No prime numbers found in this range.");
   }
 }
