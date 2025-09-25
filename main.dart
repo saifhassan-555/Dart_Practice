@@ -1,65 +1,28 @@
 import 'dart:io';
-import 'dart:math';
 
 void main() {
-  while (true) {
-    print("\n Calculator Menu");
-    print("1. Addition");
-    print("2. Subtraction");
-    print("3. Multiplication");
-    print("4. Division");
-    print("5. Power");
-    print("6. Exit");
+  print("Enter the starting number:");
+  int start = int.parse(stdin.readLineSync()!);
 
-    print("Kindly Choose 1 Option");
-    int choice = int.parse(stdin.readLineSync()!);
+  print("Enter the ending number:");
+  int end = int.parse(stdin.readLineSync()!);
 
-    if (choice == 6) {
-      print("Existing .... Good Bye");
-      break;
-    }
-    if (choice < 1 || choice > 6) {
-      print("Invalid Choice! Please Select Again");
-      continue;
-    }
+  print("\nPrime numbers between $start and $end are:");
 
-    print("Enter First Number");
-    double num1 = double.parse(stdin.readLineSync()!);
+  for (int num = start; num <= end; num++) {
+    if (num > 1) {
+      bool isPrime = true;
 
-    print("Enter Second Number");
-    double num2 = double.parse(stdin.readLineSync()!);
-
-    double result;
-
-    switch (choice) {
-      case 1:
-        result = num1 + num2;
-        print("Result: $num1 + $num2 = $result");
-        break;
-
-      case 2:
-        result = num1 - num2;
-        print("Result: $num1 - $num2 = $result");
-        break;
-
-      case 3:
-        result = num1 * num2;
-        print("Result: $num1 * $num2 = $result");
-        break;
-
-      case 4:
-        if (num == 0) {
-          print("Error: Division by zero");
-        } else {
-          result = num1 / num2;
-          print("Result: $num1 / $num2 = $result");
+      for (int i = 2; i * i <= num; i++) {
+        if (num % i == 0) {
+          isPrime = false;
+          break;
         }
-        break;
+      }
 
-      case 5:
-        result = pow(num1, num2).toDouble();
-        print("Result: $num1 ^ $num2 = $result");
-        break;
+      if (isPrime) {
+        stdout.write("$num ");
+      }
     }
   }
 }
