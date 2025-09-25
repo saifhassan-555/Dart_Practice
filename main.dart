@@ -1,28 +1,27 @@
 import 'dart:io';
+import 'dart:math';
 
 void main() {
-  print("Enter the starting number:");
-  int start = int.parse(stdin.readLineSync()!);
+  Random random = Random();
+  int secret = random.nextInt(100) + 1;
+  int attempts = 0;
+  bool guessed = false;
 
-  print("Enter the ending number:");
-  int end = int.parse(stdin.readLineSync()!);
+  print("Guess the number between 1 and 100!");
+  print("Secret (for testing): $secret");
 
-  print("\nPrime numbers between $start and $end are:");
+  while (!guessed) {
+    stdout.write("Enter your guess: ");
+    int guess = int.parse(stdin.readLineSync()!);
+    attempts++;
 
-  for (int num = start; num <= end; num++) {
-    if (num > 1) {
-      bool isPrime = true;
-
-      for (int i = 2; i * i <= num; i++) {
-        if (num % i == 0) {
-          isPrime = false;
-          break;
-        }
-      }
-
-      if (isPrime) {
-        stdout.write("$num ");
-      }
+    if (guess == secret) {
+      print("Correct! You guessed it in $attempts attempts.");
+      guessed = true;
+    } else if (guess < secret) {
+      print("Too low, try again.");
+    } else {
+      print("Too high, try again.");
     }
   }
 }
