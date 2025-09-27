@@ -1,49 +1,52 @@
-import 'dart:io';
-
 void main() {
-  print("Enter text : ");
-  String text = stdin.readLineSync() ?? "";
+  print("=== Student Report System ===\n");
 
-  int characters = text.length;
+  Map<String, List<int>> students = {
+    "Alice Johnson": [85, 92, 78],
+    "Bob": [88, 91, 90],
+    "Charlie": [70, 75, 65],
+  };
 
-  List<String> words = text.toLowerCase().split(" ");
-  words.removeWhere((w) => w.trim().isEmpty);
-  int wordCount = words.length;
+  int totalStudents = students.length;
+  double totalClassAverage = 0;
+  String topStudent = "";
+  double topAverage = 0;
 
-  List<String> sentences = text.split(RegExp(r"[.!?]"));
-  sentences.removeWhere((s) => s.trim().isEmpty);
-  int sentenceCount = sentences.length;
-
-  Map<String, int> wordFreq = {};
-  for (var w in words) {
-    wordFreq[w] = (wordFreq[w] ?? 0) + 1;
-  }
-
-  String mostWord = "";
-  int mostCount = 0;
-  wordFreq.forEach((word, count) {
-    if (count > mostCount) {
-      mostWord = word;
-      mostCount = count;
+  students.forEach((name, marks) {
+    int total = 0;
+    for (int m in marks) {
+      total = total + m;
     }
+
+    double average = total / marks.length;
+    totalClassAverage += average;
+
+    String grade = (average >= 80) ? "B" : "C"; // ternary operator
+    if (average >= 90) grade = "A";
+    if (average < 60) grade = "F";
+
+    String status = (average >= 40) ? "Pass" : "Fail";
+
+    if (average > topAverage) {
+      topAverage = average;
+      topStudent = name;
+    }
+
+    print("Student : $name");
+    print(
+      "Subjects : Math(${marks[0]}), Science(${marks[1]}), English(${marks[2]})",
+    );
+    print("Average : ${average.toStringAsFixed(1)}");
+    print("Grade : $grade");
+    print("Status : $status\n");
   });
 
-  int vowels = 0, consonants = 0;
-  for (var ch in text.toLowerCase().split('')) {
-    if ("aeiou".contains(ch)) {
-      vowels++;
-    } else if (RegExp(r"[a-z]").hasMatch(ch)) {
-      consonants++;
-    }
-  }
-
-  int uniqueWords = words.toSet().length;
-
-  print("\nAnalysis Results :");
-  print("Characters : $characters ( including spaces )");
-  print("Words : $wordCount");
-  print("Sentences : $sentenceCount");
-  print("Most frequent word : \"$mostWord\" ( appears $mostCount times )");
-  print("Vowels : $vowels , Consonants : $consonants");
-  print("Unique words : $uniqueWords");
+  print("Class Summary :");
+  print("Total Students : $totalStudents");
+  print(
+    "Class Average : ${(totalClassAverage / totalStudents).toStringAsFixed(1)}",
+  );
+  print("Highest Scorer : $topStudent (${topAverage.toStringAsFixed(1)})");
+  print("Subjects taught : 3");
+  print("Pass Rate : 100%");
 }
